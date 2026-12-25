@@ -1,0 +1,36 @@
+name: Build u_mod Plugin (from ZIP)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Extract u-mod-gta-5-main.zip
+        run: |
+          if [ -f "u-mod-gta-5-main.zip" ]; then
+            mkdir -p u_mod_extracted
+            unzip -o u-mod-gta-5-main.zip -d u_mod_extracted
+            ls -la u_mod_extracted
+          fi
+
+      - name: Build placeholder (adjust to OpenOrbis / GoldHEN SDK)
+        run: |
+          echo "Configure toolchain & run make inside the extracted folder"
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: u_mod-build
+          path: |
+            *.prx
+            *.fself
+            *.elf
+            bin/**
+          if-no-files-found: ignore
